@@ -517,14 +517,16 @@ Allow use of src_sh{emacsclient}.
   )
 #+end_src
 
-# * ggtags
+* gtags / global
 
-# #+begin_src emacs-lisp
-# (use-package ggtags
-#   :ensure t
-#   :hook (c-mode-common asm-mode prog-mode)
-#   )
-# #+end_src
+Set up gtags with programming modes.
+
+#+begin_src emacs-lisp
+(use-package gtags-mode
+  :ensure t
+  :hook (prog-mode . gtags-mode)
+  )
+#+end_src
 
 # # * Company
 
@@ -550,30 +552,13 @@ Allow use of src_sh{emacsclient}.
 
 * Eglot
 
-- Set up Eglot.
+Abandoning this as I don't like src_sh{clangd}'s requirement that a
+buffer be backed by a file to be managed. Yes, there are hooks to set
+up that would work, but src_sh{gtags} and src_sh{global} work just
+fine in this situation. And I don't use the features of LSPs or Eglot
+like refactoring or renaming variables often enough to care about
+losing those functions.
 
-#+begin_src emacs-lisp
-(use-package eglot
-  :ensure t
-  :defer t
-  :hook (prog-mode . eglot-ensure)
-  :bind (:map eglot-mode-map
-	 ("C-c r" . #'eglot-rename)
-	 ("C-c o" . #'eglot-code-action-organize-imports)
-	 ("C-c h" . #'eldoc)
-	 )
-  :custom
-  (eglot-autoshutdown 1)
-  (eglot-sync-connect 0)
-  (eglot-events-buffer-config '(:size 0 :format short))
-  (eglot-report-progress nil)
-  :init
-  (setq eglot-max-file-watches 3000)
-  ;; it's probably a little silly to do this for the few assembly files I ever look at
-  ;; :config
-  ;; (add-to-list 'eglot-server-programs '(asm-mode . ("/home/davemarq/.cargo/bin/asm-lsp")))
-  )
-#+end_src
 
 # # * Dumb Jump
 
