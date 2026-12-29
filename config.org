@@ -51,7 +51,7 @@
 #+begin_src emacs-lisp :tangle yes :comments both
 (use-package orgbox
   :ensure t
-  :hook (org-agenda-mode . (lambda () "Load orgbox" (require 'orgbox)))
+  :hook (org-mode . (lambda () "Load orgbox" (require 'orgbox)))
   )
 #+end_src
 
@@ -90,6 +90,15 @@
 	)
       )
     )
+  )
+#+end_src
+
+** Org agenda notifications
+
+#+begin_src emacs-lisp
+(use-package org-agenda-notify
+  :ensure t
+  :after org
   )
 #+end_src
 
@@ -154,153 +163,153 @@
   (completion-pcm-leading-wildcard t)) ;; Emacs 31: partial-completion behaves like substring
 #+end_src
 
-** Marginalia
+# ** Marginalia
 
-#+begin_src emacs-lisp
-;; Enable rich annotations using the Marginalia package
-(use-package marginalia
-  :ensure t
-  ;; Bind `marginalia-cycle' locally in the minibuffer.  To make the binding
-  ;; available in the *Completions* buffer, add it to the
-  ;; `completion-list-mode-map'.
-  :bind (:map minibuffer-local-map
-         ("M-A" . marginalia-cycle))
+# #+begin_src emacs-lisp
+# ;; Enable rich annotations using the Marginalia package
+# (use-package marginalia
+#   :ensure t
+#   ;; Bind `marginalia-cycle' locally in the minibuffer.  To make the binding
+#   ;; available in the *Completions* buffer, add it to the
+#   ;; `completion-list-mode-map'.
+#   :bind (:map minibuffer-local-map
+#          ("M-A" . marginalia-cycle))
 
-  ;; The :init section is always executed.
-  :hook (after-init . marginalia-mode)
-  )
-#+end_src
+#   ;; The :init section is always executed.
+#   :hook (after-init . marginalia-mode)
+#   )
+# #+end_src
 
-** Prescient
+# ** Prescient
 
-#+begin_src emacs-lisp
-(use-package prescient
-  :ensure t
-  )
-#+end_src
+# #+begin_src emacs-lisp
+# (use-package prescient
+#   :ensure t
+#   )
+# #+end_src
 
-** Embark + Consult
+# ** Embark + Consult
 
-#+begin_src emacs-lisp
-(use-package embark
-  :ensure t
+# #+begin_src emacs-lisp
+# (use-package embark
+#   :ensure t
 
-  :bind
-  (("C-." . embark-act)         ;; pick some comfortable binding
-   ("C-;" . embark-dwim)        ;; good alternative: M-.
-   ("C-h B" . embark-bindings)) ;; alternative for `describe-bindings'
+#   :bind
+#   (("C-." . embark-act)         ;; pick some comfortable binding
+#    ("C-;" . embark-dwim)        ;; good alternative: M-.
+#    ("C-h B" . embark-bindings)) ;; alternative for `describe-bindings'
 
-  :custom
+#   :custom
 
-  ;; Optionally replace the key help with a completing-read interface
-  (prefix-help-command #'embark-prefix-help-command)
+#   ;; Optionally replace the key help with a completing-read interface
+#   (prefix-help-command #'embark-prefix-help-command)
 
-  ;; Show the Embark target at point via Eldoc. You may adjust the
-  ;; Eldoc strategy, if you want to see the documentation from
-  ;; multiple providers. Beware that using this can be a little
-  ;; jarring since the message shown in the minibuffer can be more
-  ;; than one line, causing the modeline to move up and down:
+#   ;; Show the Embark target at point via Eldoc. You may adjust the
+#   ;; Eldoc strategy, if you want to see the documentation from
+#   ;; multiple providers. Beware that using this can be a little
+#   ;; jarring since the message shown in the minibuffer can be more
+#   ;; than one line, causing the modeline to move up and down:
 
-  ;; (add-hook 'eldoc-documentation-functions #'embark-eldoc-first-target)
-  ;; (setq eldoc-documentation-strategy #'eldoc-documentation-compose-eagerly)
+#   ;; (add-hook 'eldoc-documentation-functions #'embark-eldoc-first-target)
+#   ;; (setq eldoc-documentation-strategy #'eldoc-documentation-compose-eagerly)
 
-  ;; Add Embark to the mouse context menu. Also enable `context-menu-mode'.
-  ;; (context-menu-mode 1)
-  ;; (add-hook 'context-menu-functions #'embark-context-menu 100)
+#   ;; Add Embark to the mouse context menu. Also enable `context-menu-mode'.
+#   ;; (context-menu-mode 1)
+#   ;; (add-hook 'context-menu-functions #'embark-context-menu 100)
 
-  :config
+#   :config
 
-  ;; Hide the mode line of the Embark live/completions buffers
-  (add-to-list 'display-buffer-alist
-               '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
-                 nil
-                 (window-parameters (mode-line-format . none)))))
+#   ;; Hide the mode line of the Embark live/completions buffers
+#   (add-to-list 'display-buffer-alist
+#                '("\\`\\*Embark Collect \\(Live\\|Completions\\)\\*"
+#                  nil
+#                  (window-parameters (mode-line-format . none)))))
 
-;; Consult users will also want the embark-consult package.
-(use-package embark-consult
-  :ensure t) ; only need to install it, embark loads it after consult if found
-#+end_src
-
-
-** Corfu
-
-#+begin_src emacs-lisp
-(use-package corfu
-  :ensure t
-  ;; Optional customizations
-  ;; :custom
-  ;; (corfu-cycle t)                ;; Enable cycling for `corfu-next/previous'
-  ;; (corfu-quit-at-boundary nil)   ;; Never quit at completion boundary
-  ;; (corfu-quit-no-match nil)      ;; Never quit, even if there is no match
-  ;; (corfu-preview-current nil)    ;; Disable current candidate preview
-  ;; (corfu-preselect 'prompt)      ;; Preselect the prompt
-  ;; (corfu-on-exact-match 'insert) ;; Configure handling of exact matches
-
-  ;; Enable Corfu only for certain modes. See also `global-corfu-modes'.
-  ;; :hook ((prog-mode . corfu-mode)
-  ;;        (shell-mode . corfu-mode)
-  ;;        (eshell-mode . corfu-mode))
-
-  :hook (after-init . global-corfu-mode)
-  )
-#+end_src
-
-** Cape
-
-#+begin_src emacs-lisp
-;; Add extensions
-(use-package cape
-  ;; Bind prefix keymap providing all Cape commands under a mnemonic key.
-  ;; Press C-c p ? to for help.
-  :bind ("C-c p" . cape-prefix-map) ;; Alternative key: M-<tab>, M-p, M-+
-  ;; Alternatively bind Cape commands individually.
-  ;; :bind (("C-c p d" . cape-dabbrev)
-  ;;        ("C-c p h" . cape-history)
-  ;;        ("C-c p f" . cape-file)
-  ;;        ...)
-  :hook
-  (completion-at-point-functions . #'cape-dabbrev)
-  (completion-at-point-functions . #'cape-file)
-  (completion-at-point-functions . #'cape-elisp-block)
-  )
-#+end_src
-
-# # * Elfeed
-
-# # #+begin_src emacs-lisp :tangle yes :comments both
-# # ;; elfeed
-# # (use-package elfeed
-# #   :ensure t
-# #   :config
-# #   (use-package elfeed-goodies
-# #     :ensure t
-# #     )
-# #   (elfeed-goodies/setup)
-# #   (use-package elfeed-org
-# #     :ensure t
-# #     )
-# #   (elfeed-org)
-# #   (use-package elfeed-score
-# #     :ensure t
-# #     :commands elfeed-score-enable
-# #     :config
-# #     (define-key elfeed-search-mode-map "=" elfeed-score-map)
-# #     )
-# #   (elfeed-score-enable)  
-# #   ;; (use-package elfeed-score-adapt
-# #   ;;   :commands elfeed-score-adapt-enable elfeed-score-adapt-expire-enable
-# #   ;;   )
-# #   ;; (elfeed-score-adapt-enable)
-# #   ;; (elfeed-score-adapt-expire-enable)
-# # )
+# ;; Consult users will also want the embark-consult package.
+# (use-package embark-consult
+#   :ensure t) ; only need to install it, embark loads it after consult if found
+# #+end_src
 
 
-# # ;;;; Can't use elfeed-webkit due to versioning limitations. Maybe later.
-# # ;; (use-package elfeed-webkit
-# # ;;   :ensure
-# # ;;   :bind (:map elfeed-show-mode-map
-# # ;;               ("%" . elfeed-webkit-toggle)))
-# # #+end_src
+# ** Corfu
+
+# #+begin_src emacs-lisp
+# (use-package corfu
+#   :ensure t
+#   ;; Optional customizations
+#   ;; :custom
+#   ;; (corfu-cycle t)                ;; Enable cycling for `corfu-next/previous'
+#   ;; (corfu-quit-at-boundary nil)   ;; Never quit at completion boundary
+#   ;; (corfu-quit-no-match nil)      ;; Never quit, even if there is no match
+#   ;; (corfu-preview-current nil)    ;; Disable current candidate preview
+#   ;; (corfu-preselect 'prompt)      ;; Preselect the prompt
+#   ;; (corfu-on-exact-match 'insert) ;; Configure handling of exact matches
+
+#   ;; Enable Corfu only for certain modes. See also `global-corfu-modes'.
+#   ;; :hook ((prog-mode . corfu-mode)
+#   ;;        (shell-mode . corfu-mode)
+#   ;;        (eshell-mode . corfu-mode))
+
+#   :hook (after-init . global-corfu-mode)
+#   )
+# #+end_src
+
+# ** Cape
+
+# #+begin_src emacs-lisp
+# ;; Add extensions
+# (use-package cape
+#   ;; Bind prefix keymap providing all Cape commands under a mnemonic key.
+#   ;; Press C-c p ? to for help.
+#   :bind ("C-c p" . cape-prefix-map) ;; Alternative key: M-<tab>, M-p, M-+
+#   ;; Alternatively bind Cape commands individually.
+#   ;; :bind (("C-c p d" . cape-dabbrev)
+#   ;;        ("C-c p h" . cape-history)
+#   ;;        ("C-c p f" . cape-file)
+#   ;;        ...)
+#   :hook
+#   (completion-at-point-functions . #'cape-dabbrev)
+#   (completion-at-point-functions . #'cape-file)
+#   (completion-at-point-functions . #'cape-elisp-block)
+#   )
+# #+end_src
+
+# # # * Elfeed
+
+# # # #+begin_src emacs-lisp :tangle yes :comments both
+# # # ;; elfeed
+# # # (use-package elfeed
+# # #   :ensure t
+# # #   :config
+# # #   (use-package elfeed-goodies
+# # #     :ensure t
+# # #     )
+# # #   (elfeed-goodies/setup)
+# # #   (use-package elfeed-org
+# # #     :ensure t
+# # #     )
+# # #   (elfeed-org)
+# # #   (use-package elfeed-score
+# # #     :ensure t
+# # #     :commands elfeed-score-enable
+# # #     :config
+# # #     (define-key elfeed-search-mode-map "=" elfeed-score-map)
+# # #     )
+# # #   (elfeed-score-enable)  
+# # #   ;; (use-package elfeed-score-adapt
+# # #   ;;   :commands elfeed-score-adapt-enable elfeed-score-adapt-expire-enable
+# # #   ;;   )
+# # #   ;; (elfeed-score-adapt-enable)
+# # #   ;; (elfeed-score-adapt-expire-enable)
+# # # )
+
+
+# # # ;;;; Can't use elfeed-webkit due to versioning limitations. Maybe later.
+# # # ;; (use-package elfeed-webkit
+# # # ;;   :ensure
+# # # ;;   :bind (:map elfeed-show-mode-map
+# # # ;;               ("%" . elfeed-webkit-toggle)))
+# # # #+end_src
 
 * Emacs server
 
@@ -314,19 +323,19 @@ Allow use of src_sh{emacsclient}.
   )
 #+end_src
 
-# * 1Password auth source
+# # * 1Password auth source
 
-# XXX I never got this working.
+# # XXX I never got this working.
 
-# Use 1Password as an authentication source for IMAP.
+# # Use 1Password as an authentication source for IMAP.
 
-# #+begin_src emacs-lisp :tangle yes :comments both
-# (use-package auth-source-1password
-#   :ensure t
-#   :config
-#   (auth-source-1password-enable)
-#   )
-# #+end_src
+# # #+begin_src emacs-lisp :tangle yes :comments both
+# # (use-package auth-source-1password
+# #   :ensure t
+# #   :config
+# #   (auth-source-1password-enable)
+# #   )
+# # #+end_src
 
 * Gnus
 
@@ -446,6 +455,7 @@ Allow use of src_sh{emacsclient}.
      (gnus-del-mark (from -4) (subject -15))))
   (gnus-demon-handlers '((gnus-demon-scan-news 13 1)))
   (gnus-group-mode-hook '(gnus-agent-mode gnus-topic-mode))
+  (gnus-sort-gathered-threads-function 'gnus-thread-sort-by-date)
   (gnus-summary-exit-hook '(gnus-summary-bubble-group))
   (gnus-summary-line-format "%U%R%4i %11&user-date; %I%(%[%4L: %-23,23f%]%) %B%ub\n")
   (gnus-summary-make-false-root 'none)
@@ -495,7 +505,6 @@ Allow use of src_sh{emacsclient}.
   :bind ("\C-x\C-r" . recentf-open-files))
 #+end_src
 
-
 * Mastodon
 
 #+begin_src emacs-lisp :tangle yes :comments both
@@ -517,27 +526,27 @@ Allow use of src_sh{emacsclient}.
 #   )
 # #+end_src
 
-# * Company
+# # * Company
 
-# The Eglot documentation says if I have company-mode installed, it will
-# use it. I think you have to enable it, not just install it. I enable
-# it for prog-mode, which appears to be the ancestor of all or most
-# programming modes.
+# # The Eglot documentation says if I have company-mode installed, it will
+# # use it. I think you have to enable it, not just install it. I enable
+# # it for prog-mode, which appears to be the ancestor of all or most
+# # programming modes.
 
-# #+begin_src emacs-lisp
-# (use-package company
-#   :ensure t
-#   :defer t
-#   :hook prog-mode
-#   )
+# # #+begin_src emacs-lisp
+# # (use-package company
+# #   :ensure t
+# #   :defer t
+# #   :hook prog-mode
+# #   )
 
-# (use-package company-posframe
-#   :ensure t
-#   :defer t
-#   :config
-#   (company-posframe-mode 1)
-#   )
-# #+end_src
+# # (use-package company-posframe
+# #   :ensure t
+# #   :defer t
+# #   :config
+# #   (company-posframe-mode 1)
+# #   )
+# # #+end_src
 
 * Eglot
 
@@ -553,43 +562,50 @@ Allow use of src_sh{emacsclient}.
 	 ("C-c o" . #'eglot-code-action-organize-imports)
 	 ("C-c h" . #'eldoc)
 	 )
+  :custom
+  (eglot-autoshutdown 1)
+  (eglot-sync-connect 0)
+  (eglot-events-buffer-config '(:size 0 :format short))
+  (eglot-report-progress nil)
+  :init
+  (setq eglot-max-file-watches 3000)
   ;; it's probably a little silly to do this for the few assembly files I ever look at
   ;; :config
   ;; (add-to-list 'eglot-server-programs '(asm-mode . ("/home/davemarq/.cargo/bin/asm-lsp")))
   )
 #+end_src
 
-# * Dumb Jump
+# # * Dumb Jump
 
-# #+begin_comment
-# #+begin_src emacs-lisp
-# (use-package dumb-jump
-#   :ensure t
-#   :defer t
-#   :hook (xref-backend-functions . dumb-jump-xref-activate)
-#   )
-# #+end_src
-# #+end_comment
+# # #+begin_comment
+# # #+begin_src emacs-lisp
+# # (use-package dumb-jump
+# #   :ensure t
+# #   :defer t
+# #   :hook (xref-backend-functions . dumb-jump-xref-activate)
+# #   )
+# # #+end_src
+# # #+end_comment
 
-# * EAF
+# # * EAF
 
-# #+begin_src emacs-lisp
-# (use-package eaf
-#   :load-path "~/.emacs.d/site-lisp/emacs-application-framework"
-#   :custom
-#   ; See https://github.com/emacs-eaf/emacs-application-framework/wiki/Customization
-#   (eaf-browser-continue-where-left-off t)
-#   (eaf-browser-enable-adblocker t)
-#   (browse-url-browser-function 'eaf-open-browser)
-#   :config
-#   (defalias 'browse-web #'eaf-open-browser)
-#   (require 'eaf-browser)
-#   ;; (eaf-bind-key scroll_up "C-n" eaf-pdf-viewer-keybinding)
-#   ;; (eaf-bind-key scroll_down "C-p" eaf-pdf-viewer-keybinding)
-#   ;; (eaf-bind-key take_photo "p" eaf-camera-keybinding)
-#   ;; (eaf-bind-key nil "M-q" eaf-browser-keybinding) ;; unbind, see more in the Wiki
-#   )
-# #+end_src
+# # #+begin_src emacs-lisp
+# # (use-package eaf
+# #   :load-path "~/.emacs.d/site-lisp/emacs-application-framework"
+# #   :custom
+# #   ; See https://github.com/emacs-eaf/emacs-application-framework/wiki/Customization
+# #   (eaf-browser-continue-where-left-off t)
+# #   (eaf-browser-enable-adblocker t)
+# #   (browse-url-browser-function 'eaf-open-browser)
+# #   :config
+# #   (defalias 'browse-web #'eaf-open-browser)
+# #   (require 'eaf-browser)
+# #   ;; (eaf-bind-key scroll_up "C-n" eaf-pdf-viewer-keybinding)
+# #   ;; (eaf-bind-key scroll_down "C-p" eaf-pdf-viewer-keybinding)
+# #   ;; (eaf-bind-key take_photo "p" eaf-camera-keybinding)
+# #   ;; (eaf-bind-key nil "M-q" eaf-browser-keybinding) ;; unbind, see more in the Wiki
+# #   )
+# # #+end_src
 
 * EditorConfig
 
@@ -601,24 +617,24 @@ Allow use of src_sh{emacsclient}.
   )
 #+end_src
 
-# * Activity watch mode
+# # * Activity watch mode
 
-# #+begin_src emacs-lisp
-# ;; (use-package activity-watch-mode
-# ;;   :ensure t
-# ;;   :config
-# ;;   (global-activity-watch-mode)
-# ;;   )
-# #+end_src
+# # #+begin_src emacs-lisp
+# # ;; (use-package activity-watch-mode
+# # ;;   :ensure t
+# # ;;   :config
+# # ;;   (global-activity-watch-mode)
+# # ;;   )
+# # #+end_src
 
-# #+begin_src emacs-lisp
-# ;; (activity-watch--gen-feature-resolver 'org org-clock
-# ;;   "This implementation gets the current Org clock heading."
-# ;;   (when org-clock-heading
-# ;;     org-clock-heading
-# ;;     )
-# ;;   )
-# #+end_src
+# # #+begin_src emacs-lisp
+# # ;; (activity-watch--gen-feature-resolver 'org org-clock
+# # ;;   "This implementation gets the current Org clock heading."
+# # ;;   (when org-clock-heading
+# # ;;     org-clock-heading
+# # ;;     )
+# # ;;   )
+# # #+end_src
 
 * Decide
 
@@ -631,7 +647,6 @@ Allow use of src_sh{emacsclient}.
   )
 #+end_src
 
-
 * Which function mode
 
 It appears that src_emacs-lisp{which-function-mode} is built in. I
@@ -641,7 +656,6 @@ couldn't find a package to use with src_emacs-lisp{use-package}.
 #+begin_src emacs-lisp
 (which-function-mode)
 #+end_src
-
 
 * treesit-auto
 
@@ -661,15 +675,15 @@ following [[https://github.com/renzmann/treesit-auto/issues/144][the issue]] and
   (global-treesit-auto-mode))
 #+end_src
 
-* tj3 Mode
+# * tj3 Mode
 
-#+begin_src emacs-lisp
-(use-package tj3-mode
-  :ensure t
-  :init
-  (add-to-list 'auto-mode-alist '("\\.tj[pi]\\'" . tj3-mode))
-  )
-#+end_src
+# #+begin_src emacs-lisp
+# (use-package tj3-mode
+#   :ensure t
+#   :init
+#   (add-to-list 'auto-mode-alist '("\\.tj[pi]\\'" . tj3-mode))
+#   )
+# #+end_src
 
 * ERC
 
@@ -679,30 +693,30 @@ following [[https://github.com/renzmann/treesit-auto/issues/144][the issue]] and
   )
 #+end_src
 
-# * Org Social
+# # * Org Social
 
-# #+begin_src emacs-lisp
-# (use-package org-social
-#   :ensure t
-#   :requires request
-#   :vc ( :url "https://github.com/tanrax/org-social.el"
-#         :rev :newest)
-#   :custom
-#   (org-social-file "~/davemq.github.io/social.org")
-#   (org-social-relay "https://org-social-relay.andros.dev")
-#   (org-social-my-public-url "https://davemq.github.io/social.org")
-#   )
-# #+end_src
+# # #+begin_src emacs-lisp
+# # (use-package org-social
+# #   :ensure t
+# #   :requires request
+# #   :vc ( :url "https://github.com/tanrax/org-social.el"
+# #         :rev :newest)
+# #   :custom
+# #   (org-social-file "~/davemq.github.io/social.org")
+# #   (org-social-relay "https://org-social-relay.andros.dev")
+# #   (org-social-my-public-url "https://davemq.github.io/social.org")
+# #   )
+# # #+end_src
 
-# * Flycheck-posframe
+# # * Flycheck-posframe
 
-# #+begin_src emacs-lisp
-# (use-package flycheck-posframe
-#   :ensure t
-#   :after flycheck
-#   :hook (flycheck-mode)
-#   )
-# #+end_src
+# # #+begin_src emacs-lisp
+# # (use-package flycheck-posframe
+# #   :ensure t
+# #   :after flycheck
+# #   :hook (flycheck-mode)
+# #   )
+# # #+end_src
 
 * Transient-posframe
 
@@ -713,19 +727,19 @@ following [[https://github.com/renzmann/treesit-auto/issues/144][the issue]] and
   )
 #+end_src
 
-# * Flymake
+# # * Flymake
 
-# #+begin_src emacs-lisp
-# (use-package flymake
-#   :ensure t
-#   )
+# # #+begin_src emacs-lisp
+# # (use-package flymake
+# #   :ensure t
+# #   )
 
-# ;; (use-package flymake-popon
-# ;;   :ensure t
-# ;;   :after flymake
-# ;;   :hook (flymake-mode)
-# ;;   )
-# #+end_src
+# # ;; (use-package flymake-popon
+# # ;;   :ensure t
+# # ;;   :after flymake
+# # ;;   :hook (flymake-mode)
+# # ;;   )
+# # #+end_src
 
 * Performance tweaks
 
@@ -746,7 +760,7 @@ following [[https://github.com/renzmann/treesit-auto/issues/144][the issue]] and
 ** Increase Process Output Buffer for LSP (Doom, Purcell, Centaur)
 
 #+begin_src emacs-lisp
-(setq read-process-output-max (* 4 1024 1024)) ; 4MB
+(setq read-process-output-max (* 1024 1024))
 #+end_src
 
 * ERC + ZNC
@@ -760,14 +774,14 @@ following [[https://github.com/renzmann/treesit-auto/issues/144][the issue]] and
   :ensure t
   )
 #+end_src
+ 
+# * Ement
 
-* Ement
-
-#+begin_src emacs-lisp
-(use-package ement
-  :ensure t
-  )
-#+end_src
+# #+begin_src emacs-lisp
+# (use-package ement
+#   :ensure t
+#   )
+# #+end_src
 
 * Rand-Theme
 
@@ -792,4 +806,66 @@ following [[https://github.com/renzmann/treesit-auto/issues/144][the issue]] and
   :custom
   (rustic-cargo-use-last-stored-arguments t)
   )
+#+end_src
+
+# # * Buffer terminator
+
+# # #+begin_src emacs-lisp
+# # (use-package buffer-terminator
+# #   :ensure t
+# #   :custom
+# #   (buffer-terminator-verbose nil)
+# #   :init
+# #   (push '(keep-buffer-name-regexp . (rx "#" (1+ nonl))) buffer-terminator-rules-alist)
+# #   (buffer-terminator-mode 1))
+# # #+end_src
+
+# * Compile Angel
+
+# #+begin_src emacs-lisp
+# ;; Ensure Emacs loads the most recent byte-compiled files.
+# (setq load-prefer-newer t)
+
+# (use-package compile-angel
+#   :ensure t
+#   :demand t
+#   :config
+#   ;; Set `compile-angel-verbose' to nil to disable compile-angel messages.
+#   ;; (When set to nil, compile-angel won't show which file is being compiled.)
+#   (setq compile-angel-verbose t)
+
+#   ;; The following directive prevents compile-angel from compiling your init
+#   ;; files. If you choose to remove this push to `compile-angel-excluded-path-suffixes'
+#   ;; and compile your pre/post-init files, ensure you understand the
+#   ;; implications and thoroughly test your code. For example, if you're using
+#   ;; the `use-package' macro, you'll need to explicitly add:
+#   ;; (eval-when-compile (require 'use-package))
+#   ;; at the top of your init file.
+#   (push "/init.el" compile-angel-excluded-path-suffixes)
+#   (push "/early-init.el" compile-angel-excluded-path-suffixes)
+
+#   ;; Uncomment the line below to compile automatically when an Elisp file is saved
+#   ;; (add-hook 'emacs-lisp-mode-hook #'compile-angel-on-save-local-mode)
+
+#   ;; A global mode that compiles .el files when they are loaded
+#   ;; using `load' or `require'.
+#   (compile-angel-on-load-mode 1))
+# #+end_src
+
+* Filter out items from desktop save
+
+#+begin_src emacs-lisp
+(setq frameset-filter-alist (copy-tree frameset-filter-alist))
+(push '(background-color . :never) frameset-filter-alist)
+(push '(font . :never) frameset-filter-alist)
+(push '(foreground-color . :never) frameset-filter-alist)
+#+end_src
+
+* Default frame alist
+
+Modify font.
+
+#+begin_src emacs-lisp
+(modify-all-frames-parameters
+ '((font . "-IBM -IBM Plex Mono-regular-normal-normal-*-16-*-*-*-m-0-iso10646-1")))
 #+end_src
