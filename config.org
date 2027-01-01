@@ -1,5 +1,10 @@
 # LIterate Emacs config
 
+* Add lexical binding
+#+begin_src emacs-lisp
+  ;; -*- lexical-binding: t; -*-
+#+end_src
+
 #+begin_src emacs-lisp
   ;(setq inhibit-startup-screen t)
   ;; package.el (ELPA)
@@ -48,7 +53,10 @@
     (define-key org-agenda-mode-map (kbd "H") 'org-habit-stats-view-habit-at-point-agenda)
     )
 
-  (global-set-key (kbd "C-x g") 'magit-status)
+  (use-package magit
+    :ensure t
+    :bind ("C-x g" . magit-status)
+    )
 
   ;; gtags
   (add-to-list 'load-path "/usr/local/share/gtags")
@@ -76,11 +84,11 @@
   ;; 		 (load-theme (nth (% value (length (custom-available-themes)))
   ;; 				  (custom-available-themes)))))
 
-  (require 'rand-theme)
-  ;; Themes I never want to be selected
-  (setq rand-theme-unwanted '(airline-alduin))
-  ;; (rand-theme)
-
+  (use-package rand-theme
+    :ensure t
+    ;; Themes I never want to be selected
+    :custom rand-theme-unwanted '(airline-alduin)
+    )
 
   ;; C styles
   (c-add-style "aix" '("bsd" (indent-tabs-mode . nil)))
@@ -89,7 +97,6 @@
   ;; ERC
   (load-library "erc")
   ;; XXX lost in my ~/emacs source code debacle. Fix this!
-  (require 'erc-hl-nicks)
   (setq erc-autojoin-channels-alist
         '(
   	("freenode.net" "##aix" "#bitbucket" "#austin" "#emacs" "#erc" "#gnus" 
@@ -201,24 +208,6 @@
         '(current
   	(nnregistry)
   	(nnweb "gmane" (nnweb-type gmane))))
-
-  ;; LSP
-  (setq lsp-keymap-prefix "C-c l")
-  (require 'lsp-mode)
-  (require 'lsp-ui)
-  (add-hook 'c-mode-common-hook #'lsp)
-
-  ;; elfeed-org
-  (require 'elfeed-org)
-  (require 'elfeed-goodies)
-  (elfeed-goodies/setup)
-  (elfeed-org)
-  (use-package elfeed-score
-    :ensure t
-    :config
-    (progn
-      (elfeed-score-enable)
-      (define-key elfeed-search-mode-map "=" elfeed-score-map)))
 
   (which-key-mode)
   ;(vertico-mode)
